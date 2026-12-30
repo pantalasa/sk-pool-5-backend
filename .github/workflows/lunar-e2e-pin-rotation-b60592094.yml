@@ -1,0 +1,17 @@
+name: lunar-e2e-pin-rotation-b60592094
+on:
+  pull_request:
+    types: [opened, labeled]
+permissions:
+  contents: read
+jobs:
+  ready:
+    if: github.event.action == 'opened'
+    runs-on: ubuntu-24.04
+    steps:
+      - run: /bin/echo 'pin rotation PR opened b60592094'
+  ci:
+    if: github.event.action == 'labeled' && github.event.label.name == 'e2e-pin-rotation-b60592094'
+    runs-on: localdev-e2e-test-52776192359-1-github-4-e2e
+    steps:
+      - run: /bin/echo 'pin rotation CI b60592094'
